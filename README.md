@@ -18,7 +18,9 @@ You can download and test these files on your own EVE-NG setup before deciding o
 
 1. **[12-Page Sample Workbook PDF](samples/Neoterix_Labs_Sample_Preview.pdf)** - Includes the full 51-phase table of contents, EVE-NG setup guide, hardware sizing, and complete Phase 01 walkthrough with Cisco CLI outputs.
 2. **[Sample Empty EVE-NG Topology (.UNL)](samples/Neoterix_Labs_Sample_Empty_Topology.unl)** - Test file to verify that the canvas imports cleanly into your EVE-NG Community or Pro installation.
-3. **[Live CLI Verification Captures](cli-proofs/)** - Real Cisco IOS CLI outputs captured from the running EVE-NG lab (DMVPN Phase 3, IKEv1 ISAKMP, and Transport-Mode AES-256 IPsec).
+3. **[Live CLI Verification Captures](cli-proofs/)** - Real Cisco IOS CLI outputs captured from the running EVE-NG lab:
+   - [Phase 01 Vancouver Switching CLI Proofs (TXT)](cli-proofs/phase01-vancouver-switching-cli-proofs.txt)
+   - [Phase 38 DMVPN Phase 3 & AES-256 IPsec CLI Proofs (TXT)](cli-proofs/phase38-dmvpn-ipsec-cli-proofs.txt)
 
 ---
 

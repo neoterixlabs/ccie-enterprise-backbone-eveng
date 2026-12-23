@@ -1,0 +1,32 @@
+# Neoterix Labs - 38-ccie-backbone-phase-38-dmvpn-ipsec-encryption-ikev1-transport-mode.md
+# Captured from live EVE-NG Cisco IOS lab environment
+
+
+============================================================! === Step 1: Apply Identical Crypto Policy & IPsec Profile on NXL-R17, NXL-R18 & NXL-R19 ===
+NXL-R17(config)# interface Tunnel0
+NXL-R17(config-if)# shutdown
+NXL-R17(config-if)# exit
+
+NXL-R17(config)# crypto isakmp policy 10
+NXL-R17(config-isakmp)# encr aes 256
+NXL-R17(config-isakmp)# hash sha256
+NXL-R17(config-isakmp)# authentication pre-share
+NXL-R17(config-isakmp)# group 14
+NXL-R17(config-isakmp)# lifetime 86400
+NXL-R17(config-isakmp)# exit
+
+NXL-R17(config)# crypto isakmp key CCIE-DMVPN-KEY address 0.0.0.0 0.0.0.0
+
+NXL-R17(config)# crypto ipsec transform-set DMVPN-TS esp-aes 256 esp-sha256-hmac
+NXL-R17(cfg-crypto-trans)# mode transport
+NXL-R17(cfg-crypto-trans)# exit
+
+NXL-R17(config)# crypto ipsec profile DMVPN-IPSEC-PROF
+NXL-R17(ipsec-profile)# set transform-set DMVPN-TS
+NXL-R17(ipsec-profile)# exit
+
+NXL-R17(config)# interface Tunnel0
+NXL-R17(config-if)# tunnel protection ipsec profile DMVPN-IPSEC-PROF
+
+! === Step 2: Re-Enable Tunnel0 Simultaneously Across R17, R18 & R19 ===
+NXL-R17(config-if)# no shutdown
