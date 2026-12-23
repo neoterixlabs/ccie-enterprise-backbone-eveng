@@ -1,5 +1,8 @@
 # Neoterix Labs - 38-ccie-backbone-phase-38-dmvpn-ipsec-encryption-ikev1-transport-mode.md
-# Complete Cisco IOS Configuration & Live Operational Verification Outputs
+# Cisco IOS Configuration & Live EVE-NG Verification Summary
+# Matching high-resolution terminal PNG captures are located in this same cli-proofs/ folder.
+
+=== PART 1: CISCO IOS CONFIGURATION COMMANDS ===
 
 ! === Step 1: Apply Identical Crypto Policy & IPsec Profile on NXL-R17, NXL-R18 & NXL-R19 ===
 NXL-R17(config)# interface Tunnel0
@@ -29,3 +32,21 @@ NXL-R17(config-if)# tunnel protection ipsec profile DMVPN-IPSEC-PROF
 
 ! === Step 2: Re-Enable Tunnel0 Simultaneously Across R17, R18 & R19 ===
 NXL-R17(config-if)# no shutdown
+
+=== PART 2: LIVE EVE-NG VERIFICATION PROOFS & EXPECTED OPERATIONAL STATE ===
+
+Verification 38.1 — IKEv1 Phase 1 Security Associations (QM_IDLE ACTIVE) on NXL-R17
+How to Read This Output:
+Confirm both Singapore Spokes (213.3.18.2 and 213.3.19.2) complete IKEv1 Phase 1 negotiation with Hub 213.3.17.2 in QM_IDLE ACTIVE state (conn-id 1001 &amp; 1002).
+
+------------------------------------------------------------
+
+Verification 38.2 — Transport-Mode IPsec ESP Counters Encrypting GRE (Protocol 47)
+How to Read This Output:
+Confirm remote ident (addr/mask/prot/port): (213.3.18.2/255.255.255.255/47/0) and (213.3.19.2/255.255.255.255/47/0)—proving IP protocol 47 (GRE) is encrypted in transport mode with incrementing #pkts encaps/encrypt/digest and #pkts decaps/decrypt/verify counters.
+
+------------------------------------------------------------
+
+Verification 38.3 — Encrypted Crypto Session Status on Spoke NXL-R18
+How to Read This Output:
+Confirm Spoke NXL-R18 maintains an active encrypted IPsec tunnel session toward Tokyo Hub 213.3.17.2.

@@ -1,5 +1,8 @@
 # Neoterix Labs - 01-ccie-backbone-phase-01-switching.md
-# Complete Cisco IOS Configuration & Live Operational Verification Outputs
+# Cisco IOS Configuration & Live EVE-NG Verification Summary
+# Matching high-resolution terminal PNG captures are located in this same cli-proofs/ folder.
+
+=== PART 1: CISCO IOS CONFIGURATION COMMANDS ===
 
 Switch> enable
 Switch# configure terminal
@@ -11,7 +14,7 @@ NXL-SW1(config-if-range)# switchport mode trunk
 NXL-SW1(config-if-range)# duplex full
 NXL-SW1(config-if-range)# end
 
-============================================================
+------------------------------------------------------------
 
 NXL-SW1# configure terminal
 NXL-SW1(config)# vtp version 2
@@ -26,7 +29,7 @@ NXL-SW1(config-vlan)# exit
 NXL-SW1(config)# mac address-table aging-time 10800
 NXL-SW1(config)# end
 
-============================================================
+------------------------------------------------------------
 
 NXL-SW1# configure terminal
 NXL-SW1(config)# spanning-tree mode rapid-pvst
@@ -75,3 +78,21 @@ NXL-SW1(config-if-range)# switchport mode access
 NXL-SW1(config-if-range)# switchport access vlan 999
 NXL-SW1(config-if-range)# shutdown
 NXL-SW1(config-if-range)# end
+
+=== PART 2: LIVE EVE-NG VERIFICATION PROOFS & EXPECTED OPERATIONAL STATE ===
+
+Verification 1.1 — show interfaces trunk
+How to Read This Output:
+Look at the top table: ports Et2/0 through Et2/3 must report Mode: on, Encapsulation: 802.1q, and Status: trunking. In the middle table, verify that VLANs 1, 14–15, 23–24, 35, 46, 57, 67, and 999 are active across the highway.
+
+------------------------------------------------------------
+
+Verification 1.2 — show vtp status
+How to Read This Output:
+Verify three key details: VTP Operating Mode: Server, VTP Domain Name: neoterixlabs.com, and a valid MD5 digest fingerprint at the bottom. Every time a VLAN is added or changed, the Configuration Revision counter increments by 1 so switches know who holds the newest catalog.
+
+------------------------------------------------------------
+
+Verification 1.3 — show vlan brief &amp; Security Quarantine
+How to Read This Output:
+Confirm that every active router port (Et0/0–Et1/3) appears next to its pair-mapped VLAN, trunk ports (Et2/0–2/3) stay out of access VLANs, and all four unused ports (Et3/0–3/3) sit locked inside VLAN 999 (QUARANTINE_UNUSED).
