@@ -1,8 +1,7 @@
 # Neoterix Labs - 01-ccie-backbone-phase-01-switching.md
-# Captured from live EVE-NG Cisco IOS lab environment
+# Complete Cisco IOS Configuration & Live Operational Verification Outputs
 
-
-============================================================Switch> enable
+Switch> enable
 Switch# configure terminal
 Switch(config)# hostname NXL-SW1
 NXL-SW1(config)# interface range Ethernet2/0 - 3
@@ -11,6 +10,8 @@ NXL-SW1(config-if-range)# switchport trunk encapsulation dot1q
 NXL-SW1(config-if-range)# switchport mode trunk
 NXL-SW1(config-if-range)# duplex full
 NXL-SW1(config-if-range)# end
+
+============================================================
 
 NXL-SW1# configure terminal
 NXL-SW1(config)# vtp version 2
@@ -24,6 +25,8 @@ NXL-SW1(config-vlan)# name QUARANTINE_UNUSED
 NXL-SW1(config-vlan)# exit
 NXL-SW1(config)# mac address-table aging-time 10800
 NXL-SW1(config)# end
+
+============================================================
 
 NXL-SW1# configure terminal
 NXL-SW1(config)# spanning-tree mode rapid-pvst

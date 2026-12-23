@@ -1,8 +1,7 @@
 # Neoterix Labs - 38-ccie-backbone-phase-38-dmvpn-ipsec-encryption-ikev1-transport-mode.md
-# Captured from live EVE-NG Cisco IOS lab environment
+# Complete Cisco IOS Configuration & Live Operational Verification Outputs
 
-
-============================================================! === Step 1: Apply Identical Crypto Policy & IPsec Profile on NXL-R17, NXL-R18 & NXL-R19 ===
+! === Step 1: Apply Identical Crypto Policy & IPsec Profile on NXL-R17, NXL-R18 & NXL-R19 ===
 NXL-R17(config)# interface Tunnel0
 NXL-R17(config-if)# shutdown
 NXL-R17(config-if)# exit
