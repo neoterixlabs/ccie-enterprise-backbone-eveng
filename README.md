@@ -7,8 +7,8 @@ A 51-phase progressive EVE-NG network architecture project built from basic Laye
 Instead of disconnected 3-router lab exercises, every phase builds directly on top of the previous topology across one continuous 39-node enterprise and service provider network.
 
 - **Website & Interactive Labs:** https://neoterixlabs.com
-- **Full 51-Phase Syllabus & Workbook:** https://neoterixlabs.com
-- **Free Lab Archive:** https://neoterixlabs.com
+- **Full 51-Phase Syllabus & Workbook:** https://neoterixlabs.com/store
+- **Free Lab Archive:** https://neoterixlabs.com/labs
 
 ---
 
